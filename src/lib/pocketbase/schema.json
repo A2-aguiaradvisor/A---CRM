@@ -1,0 +1,794 @@
+{
+  "generatedAt": "2026-10-20T17:59:23.856Z",
+  "collections": [
+    {
+      "name": "users",
+      "type": "auth",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.role = 'admin'",
+        "update": "@request.auth.role = 'admin' || (@request.auth.id = id && @request.body.role:changed = false && @request.body.active:changed = false)",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "avatar",
+          "type": "file",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "role",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["vendedor", "gerente", "admin"]
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX `idx_tokenKey__pb_users_auth_` ON `users` (`tokenKey`)",
+        "CREATE UNIQUE INDEX `idx_email__pb_users_auth_` ON `users` (`email`) WHERE `email` != ''"
+      ]
+    },
+    {
+      "name": "companies",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || owner = @request.auth.id)",
+        "view": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || owner = @request.auth.id)",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || owner = @request.auth.id)",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "cnpj",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "segment",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "annual_revenue",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "main_contact_name",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "main_contact_role",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "address",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "fit_service",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "pain_signal",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "decision_access",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "recent_activity",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "score",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "priority",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["alta", "media", "baixa", "nao_avaliada"]
+        },
+        {
+          "name": "commercial_status",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": [
+            "nao_contatado",
+            "em_prospeccao",
+            "em_qualificacao",
+            "reuniao_agendada",
+            "proposta_enviada",
+            "em_negociacao",
+            "cliente",
+            "arquivado",
+            "sem_interesse"
+          ]
+        },
+        {
+          "name": "next_step",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "next_followup_date",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "owner",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "erp",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "regulator",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "bdo_structure",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "partners",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "linkedin",
+          "type": "url",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "commercial_signals",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "proposal_history",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "possible_duplicate",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "archived",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "duplicate_of",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "companies"
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_companies_cnpj ON companies (cnpj)",
+        "CREATE INDEX idx_companies_name ON companies (name)",
+        "CREATE INDEX idx_companies_owner ON companies (owner)",
+        "CREATE INDEX idx_companies_priority ON companies (priority)",
+        "CREATE INDEX idx_companies_commercial_status ON companies (commercial_status)",
+        "CREATE INDEX idx_companies_segment ON companies (segment)",
+        "CREATE INDEX idx_companies_score ON companies (score)",
+        "CREATE INDEX idx_companies_next_followup_date ON companies (next_followup_date)"
+      ]
+    },
+    {
+      "name": "score_criteria",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.role = 'admin'",
+        "update": "@request.auth.role = 'admin'",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "code",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "order",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_score_criteria_code ON score_criteria (code)",
+        "CREATE INDEX idx_score_criteria_order ON score_criteria (`order`)"
+      ]
+    },
+    {
+      "name": "score_settings",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.role = 'admin'",
+        "update": "@request.auth.role = 'admin'",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "high_threshold",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "medium_threshold",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "low_threshold",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "contacts",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || company.owner = @request.auth.id)",
+        "view": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || company.owner = @request.auth.id)",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || company.owner = @request.auth.id)",
+        "delete": "@request.auth.role = 'admin' || @request.auth.role = 'gerente' || company.owner = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "company",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "companies"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "linkedin",
+          "type": "url",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "is_primary",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["ativo", "historico", "sem_cargo_atual"]
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_contacts_company ON contacts (company)",
+        "CREATE INDEX idx_contacts_name ON contacts (name)"
+      ]
+    },
+    {
+      "name": "opportunities",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || owner = @request.auth.id)",
+        "view": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || owner = @request.auth.id)",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || owner = @request.auth.id)",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "company",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "companies"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "service_interest",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "estimated_value",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "revenue_type",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": [
+            "projeto_pontual",
+            "retainer_mensal",
+            "controladoria_terceirizada",
+            "projeto_hibrido"
+          ]
+        },
+        {
+          "name": "stage",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": [
+            "prospeccao",
+            "qualificacao",
+            "diagnostico",
+            "definicao_solucao",
+            "proposta_enviada",
+            "negociacao",
+            "ganho",
+            "perdido"
+          ]
+        },
+        {
+          "name": "owner",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "probability",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "close_date",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "next_step",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "next_followup_date",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "flags",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["urgente", "decisor_mapeado", "orcamento_aprovado", "risco"]
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "stage_changed_at",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_opportunities_company ON opportunities (company)",
+        "CREATE INDEX idx_opportunities_owner ON opportunities (owner)",
+        "CREATE INDEX idx_opportunities_stage ON opportunities (stage)",
+        "CREATE INDEX idx_opportunities_close_date ON opportunities (close_date)"
+      ]
+    },
+    {
+      "name": "weekly_prospecting",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || seller = @request.auth.id)",
+        "view": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || seller = @request.auth.id)",
+        "create": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || seller = @request.auth.id)",
+        "update": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || seller = @request.auth.id)",
+        "delete": "@request.auth.id != '' && (@request.auth.role = 'admin' || @request.auth.role = 'gerente' || seller = @request.auth.id)"
+      },
+      "fields": [
+        {
+          "name": "week",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "position",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "company",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "companies"
+        },
+        {
+          "name": "score_snapshot",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "priority_snapshot",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["alta", "media", "baixa", "nao_avaliada"]
+        },
+        {
+          "name": "main_trigger",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "suggested_next_step",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "seller",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "planned_contact_date",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "approach_status",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["planejado", "contatado", "reagendado", "nao_respondeu", "convertido"]
+        },
+        {
+          "name": "last_interaction_date",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "contact_result",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "next_action",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_weekly_prospecting_week_company ON weekly_prospecting (week, company)",
+        "CREATE INDEX idx_weekly_prospecting_week ON weekly_prospecting (week)",
+        "CREATE INDEX idx_weekly_prospecting_seller ON weekly_prospecting (seller)",
+        "CREATE INDEX idx_weekly_prospecting_status ON weekly_prospecting (approach_status)"
+      ]
+    },
+    {
+      "name": "weekly_goals",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.role = 'admin' || @request.auth.role = 'gerente'",
+        "update": "@request.auth.role = 'admin' || @request.auth.role = 'gerente'",
+        "delete": "@request.auth.role = 'admin' || @request.auth.role = 'gerente'"
+      },
+      "fields": [
+        {
+          "name": "week",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "seller",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "target_contacts",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "target_meetings",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_weekly_goals_week_seller ON weekly_goals (week, seller)",
+        "CREATE INDEX idx_weekly_goals_week ON weekly_goals (week)",
+        "CREATE INDEX idx_weekly_goals_seller ON weekly_goals (seller)"
+      ]
+    }
+  ]
+}

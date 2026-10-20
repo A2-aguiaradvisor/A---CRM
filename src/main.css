@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 218 58% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 218 58% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 58% 13%;
+    --primary: 218 58% 13%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 218 58% 13%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 48 86% 62%;
+    --accent-foreground: 218 58% 13%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 218 58% 13%;
+    --radius: 0.65rem;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: 'Montserrat', sans-serif;
+  }
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: rgba(242, 201, 76, 0.45);
+    color: #0e1c35;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Montserrat', sans-serif;
+  }
+  .a2-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(184, 194, 204, 0.25) transparent;
+  }
+  .a2-scrollbar::-webkit-scrollbar {
+    width: 5px;
+  }
+  .a2-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(184, 194, 204, 0.25);
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 640px) {
+  table {
+    font-size: 0.75rem;
+  }
+}
