@@ -12,6 +12,7 @@ import {
   Pencil,
   Plus,
   Search,
+  Upload,
   Users,
 } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -65,6 +66,7 @@ import { getErrorMessage } from '@/lib/pocketbase/errors'
 import { companiesService, usersService } from '@/services/crm'
 import type { AppUser, CommercialStatus, Company, Priority } from '@/types/crm'
 import { cn } from '@/lib/utils'
+import { ImportManager } from '@/components/import/ImportManager'
 
 const priorities: Priority[] = ['alta', 'media', 'baixa', 'nao_avaliada']
 const statuses: { value: CommercialStatus; label: string }[] = [
@@ -80,7 +82,7 @@ const statuses: { value: CommercialStatus; label: string }[] = [
 
 export default function Leads() {
   const { user } = useAuth()
-  const { canAssignOwners } = usePermissions()
+  const { canAssignOwners, isManager } = usePermissions()
   const { toast } = useToast()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -103,6 +105,7 @@ export default function Leads() {
   const [selected, setSelected] = useState<string[]>([])
   const [archiveTarget, setArchiveTarget] = useState<Company | null>(null)
   const [bulkOwner, setBulkOwner] = useState('')
+  const [importOpen, setImportOpen] = useState(false)
   useEffect(() => {
     const timer = window.setTimeout(() => setDebounced(query.trim()), 300)
     return () => window.clearTimeout(timer)
@@ -277,6 +280,12 @@ export default function Leads() {
         description="Empresas e relacionamentos comerciais em um só lugar."
         actions={
           <>
+            {isManager && (
+              <Button variant="outline" onClick={() => setImportOpen(true)}>
+                <Upload className="mr-2 h-4 w-4" />
+                Importar Planilha
+              </Button>
+            )}
             <Button variant="outline" onClick={exportCsv}>
               <Download className="mr-2 h-4 w-4" />
               Exportar
@@ -685,6 +694,15 @@ export default function Leads() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      {isManager && (
+        <ImportManager
+          open={importOpen}
+          onOpenChange={setImportOpen}
+          companies={all}
+          onImported={load}
+          canArchiveSamples={false}
+        />
+      )}
     </div>
   )
 }
